@@ -1,0 +1,924 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الندى ميديكال | أجهزة العلاج الطبيعي والتخسيس في مصر</title>
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            blue: '#0f4c81',
+                            dark: '#093459',
+                            teal: '#00a896',
+                            tealDark: '#008778',
+                            light: '#eef7f9',
+                            slate: '#f8fafc',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 12px 35px -10px rgba(15, 76, 129, 0.12)',
+                        'card': '0 6px 24px -4px rgba(15, 76, 129, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #ffffff;
+            color: #1e293b;
+        }
+        .device-card {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+        }
+        .device-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -12px rgba(15, 76, 129, 0.16);
+        }
+        .hero-pattern {
+            background-image: radial-gradient(rgba(0, 168, 150, 0.14) 1.2px, transparent 1.2px);
+            background-size: 24px 24px;
+        }
+        .modal-backdrop {
+            background-color: rgba(9, 52, 89, 0.65);
+            backdrop-filter: blur(5px);
+        }
+        @keyframes fadeScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-modal {
+            animation: fadeScale 0.22s ease-out forwards;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-popup {
+            animation: slideUp 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-medical-teal selection:text-white">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <!-- Top Quick Contact Bar -->
+        <div class="bg-medical-blue text-white text-xs py-1.5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-4">
+                    <button onclick="copyPhone('01013481967')" class="inline-flex items-center gap-1.5 hover:text-medical-teal transition-colors font-semibold" title="اضغط لنسخ الرقم">
+                        <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                        <span dir="ltr">01013481967</span>
+                        <i class="fa-regular fa-copy text-[10px] opacity-75"></i>
+                    </button>
+                    <span class="opacity-40">|</span>
+                    <button onclick="copyPhone('01500199808')" class="inline-flex items-center gap-1.5 hover:text-medical-teal transition-colors font-semibold" title="اضغط لنسخ الرقم">
+                        <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                        <span dir="ltr">01500199808</span>
+                        <i class="fa-regular fa-copy text-[10px] opacity-75"></i>
+                    </button>
+                </div>
+                <a href="#doctors-group" class="hidden sm:inline-flex items-center gap-1.5 text-emerald-300 hover:text-white font-bold transition-colors">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <span>انضم لجروب واتساب الدكاترة</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Navbar -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-medical-blue to-medical-teal flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-staff-snake text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-black text-medical-blue leading-tight">شركة الندى ميديكال</span>
+                        <span class="block text-[11px] font-bold text-medical-teal">لأجهزة العلاج الطبيعي والتخسيس</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7">
+                    <a href="#home" class="text-sm font-bold text-slate-700 hover:text-medical-teal transition-colors">الرئيسية</a>
+                    <a href="#products" class="text-sm font-bold text-slate-700 hover:text-medical-teal transition-colors">الأجهزة</a>
+                    <a href="#doctors-group" class="text-sm font-bold text-slate-700 hover:text-medical-teal transition-colors">جروب الدكاترة</a>
+                    <a href="#features" class="text-sm font-bold text-slate-700 hover:text-medical-teal transition-colors">المميزات</a>
+                    <a href="#contact" class="text-sm font-bold text-slate-700 hover:text-medical-teal transition-colors">تواصل معنا</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center gap-2.5">
+                    <a href="https://wa.me/201013481967?text=مرحباً%20شركة%20الندى%20ميديكال،%20أرغب%20في%20الاستفسار%20عن%20أجهزة%20العلاج%20الطبيعي%20والتخسيس." target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-medical-teal hover:bg-medical-tealDark text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-md transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>تواصل الآن</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl text-medical-blue hover:bg-medical-light transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-medical-light">الرئيسية</a>
+                <a href="#products" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-medical-light">الأجهزة</a>
+                <a href="#doctors-group" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-emerald-700 bg-emerald-50">جروب واتساب الدكاترة</a>
+                <a href="#features" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-medical-light">المميزات</a>
+                <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-medical-light">تواصل معنا</a>
+                <div class="grid grid-cols-2 gap-2 pt-2">
+                    <a href="https://wa.me/201013481967" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 bg-[#25D366] text-white text-xs font-bold py-3 rounded-xl">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span dir="ltr">01013481967</span>
+                    </a>
+                    <a href="https://wa.me/201500199808" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 bg-medical-blue text-white text-xs font-bold py-3 rounded-xl">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span dir="ltr">01500199808</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="relative pt-32 pb-16 lg:pt-40 lg:pb-24 bg-gradient-to-b from-medical-light/80 via-white to-white hero-pattern overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-medical-teal/25 shadow-sm text-medical-blue text-xs sm:text-sm font-bold">
+                        <span class="w-2.5 h-2.5 rounded-full bg-medical-teal animate-pulse"></span>
+                        <span>تجهيز عيادات العلاج الطبيعي ومراكز التخسيس في مصر</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-medical-blue leading-[1.35]">
+                        أحدث أجهزة العلاج الطبيعي والتخسيس
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-l from-medical-teal to-medical-blue mt-1">
+                            جديد وكسر زيرو بضمان حقيقي
+                    <!-- Hero Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-5 shadow-soft border border-slate-100 relative">
+                        <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-gradient-to-br from-medical-blue via-medical-dark to-medical-teal relative flex items-center justify-center p-6">
+                            <!-- Custom SVG Hero Illustration -->
+                            <svg viewBox="0 0 400 300" class="w-full h-full drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="heroBody" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="100%" stop-color="#e2e8f0"/>
+                                    </linearGradient>
+                                    <linearGradient id="heroScreen" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#0f4c81"/>
+                                        <stop offset="100%" stop-color="#00a896"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Background Glow -->
+                                <circle cx="200" cy="150" r="115" fill="#00a896" opacity="0.18"/>
+                                <circle cx="200" cy="150" r="85" fill="#ffffff" opacity="0.08"/>
+                                <!-- Medical Cart Base -->
+                                <rect x="135" y="235" width="130" height="14" rx="7" fill="#cbd5e1"/>
+                                <circle cx="155" cy="256" r="9" fill="#1e293b"/>
+                                <circle cx="245" cy="256" r="9" fill="#1e293b"/>
+                                <!-- Main Tower -->
+                                <rect x="150" y="95" width="100" height="145" rx="16" fill="url(#heroBody)"/>
+                                <!-- Screen Panel -->
+                                <rect x="162" y="108" width="76" height="50" rx="8" fill="url(#heroScreen)"/>
+                                <polyline points="170,136 184,136 190,120 198,148 205,130 212,136 230,136" fill="none" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- Control Buttons -->
+                                <circle cx="176" cy="176" r="6" fill="#00a896"/>
+                                <circle cx="200" cy="176" r="6" fill="#0f4c81"/>
+                                <circle cx="224" cy="176" r="6" fill="#00a896"/>
+                                <!-- Handpiece Cable Left -->
+                                <path d="M150 155 C110 155, 105 215, 125 225" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+                                <rect x="112" y="185" width="16" height="36" rx="6" fill="#00a896"/>
+                                <!-- Handpiece Cable Right -->
+                                <path d="M250 155 C290 155, 295 215, 275 225" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+                                <rect x="272" y="185" width="16" height="36" rx="6" fill="#0f4c81"/>
+                                <!-- Floating Medical Badges -->
+                                <g transform="translate(45, 55)">
+                                    <rect width="84" height="34" rx="17" fill="#ffffff" opacity="0.95"/>
+                                    <circle cx="20" cy="17" r="7" fill="#00a896"/>
+                                    <rect x="34" y="13" width="36" height="8" rx="4" fill="#0f4c81"/>
+                                </g>
+                                <g transform="translate(275, 65)">
+                                    <rect width="78" height="34" rx="17" fill="#ffffff" opacity="0.95"/>
+                                    <circle cx="20" cy="17" r="7" fill="#25D366"/>
+                                    <rect x="34" y="13" width="30" height="8" rx="4" fill="#0f4c81"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <div class="mt-4 grid grid-cols-2 gap-3 text-center">
+                            <div class="bg-medical-slate rounded-xl p-3 border border-slate-100">
+                                <p class="text-xs font-bold text-slate-500">مبيعات واستفسارات 1</p>
+                                <a href="tel:01013481967" dir="ltr" class="text-sm font-black text-medical-blue hover:text-medical-teal">01013481967</a>
+                            </div>
+                            <div class="bg-medical-slate rounded-xl p-3 border border-slate-100">
+                                <p class="text-xs font-bold text-slate-500">مبيعات واستفسارات 2</p>
+                                <a href="tel:01500199808" dir="ltr" class="text-sm font-black text-medical-blue hover:text-medical-teal">01500199808</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRODUCTS CATALOG ==================== -->
+    <section id="products" class="py-20 bg-medical-slate border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-medical-teal/10 text-medical-teal text-xs font-extrabold">كتالوج الأجهزة</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-medical-blue">الأجهزة المتاحة لدينا</h2>
+                <p class="text-slate-600">تصفح صور ومواصفات أبرز أجهزة العلاج الطبيعي والتخسيس والليزر، واضغط على "تفاصيل الجهاز" لطلب السعر فوراً.</p>
+            </div>
+
+            <!-- Interactive Filter Tabs -->
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10">
+                <button data-filter="all" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-medical-blue text-white shadow-md transition-all">الكل (6)</button>
+                <button data-filter="slimming" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-medical-light hover:text-medical-blue border border-slate-200 transition-all">أجهزة التخسيس والتجميل</button>
+                <button data-filter="physio" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-medical-light hover:text-medical-blue border border-slate-200 transition-all">أجهزة العلاج الطبيعي</button>
+                <button data-filter="laser" class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white text-slate-600 hover:bg-medical-light hover:text-medical-blue border border-slate-200 transition-all">الليزر</button>
+            </div>
+
+            <!-- Devices Grid -->
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        </div>
+    </section>
+
+    <!-- ==================== DOCTORS WHATSAPP GROUP SECTION ==================== -->
+    <section id="doctors-group" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative rounded-3xl overflow-hidden bg-gradient-to-l from-medical-blue via-medical-dark to-medical-teal p-8 sm:p-12 text-white shadow-soft">
+                <div class="absolute -left-16 -top-16 w-64 h-64 rounded-full bg-white/10 blur-2xl"></div>
+                <div class="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-emerald-400/20 blur-2xl"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4 text-center lg:text-right">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs sm:text-sm font-extrabold">
+                            <i class="fa-solid fa-user-doctor text-emerald-300"></i>
+                            <span>مجتمع الأطباء وأصحاب المراكز الطبية</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black leading-snug">
+                            جروب واتساب الدكاترة - شركة الندى ميديكال
+                        </h2>
+                        <p class="text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            انضم الآن إلى جروب الواتساب الرسمي المخصص للأطباء وأصحاب عيادات العلاج الطبيعي والتخسيس، لمتابعة أحدث العروض اليومية، والأجهزة المتاحة (جديد وكسر زيرو) فور وصولها قبل نفاد الكمية.
+                        </p>
+                    </div>
+
+                    <div class="lg:col-span-4 flex flex-col items-center lg:items-end gap-3">
+                        <a id="doctors-group-btn" href="#" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1ebd5a] text-white font-black text-base px-8 py-4 rounded-2xl shadow-xl hover:scale-105 transition-all">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span>انضم للجروب الآن</span>
+                        </a>
+                        <p class="text-xs text-slate-200 font-semibold">أو تواصل لإضافتك عبر: 01013481967</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURES SECTION ==================== -->
+    <section id="features" class="py-20 bg-medical-slate border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-medical-blue/10 text-medical-blue text-xs font-extrabold">لماذا نحن؟</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-medical-blue">مميزات التعامل مع الندى ميديكال</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-100 hover:border-medical-teal/40 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-medical-blue text-white flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-shield-halved text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-medical-blue mb-2">فحص وضمان حقيقي</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">كل جهاز يتم فحصه واختباره هندسياً بالكامل مع شهادة ضمان معتمدة ضد عيوب الصناعة.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-100 hover:border-medical-teal/40 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-medical-teal text-white flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-medical-blue mb-2">صيانة ودعم فني</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">فريق صيانة متخصص لتوفير الدعم الفني السريع وقطع الغيار الأصلية لجميع الأجهزة.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-100 hover:border-medical-teal/40 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-medical-blue text-white flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-tags text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-medical-blue mb-2">أفضل سعر في السوق</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">أسعار تنافسية على الأجهزة الجديدة والكسر زيرو مع عروض خاصة لتجهيز العيادات الكاملة.</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-100 hover:border-medical-teal/40 transition-all">
+                    <div class="w-14 h-14 rounded-2xl bg-medical-teal text-white flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-truck-fast text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-medical-blue mb-2">شحن لجميع المحافظات</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">تغليف آمن وشحن سريع ومباشر إلى باب عيادتك في كافة محافظات جمهورية مصر العربية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT & QUOTE SECTION ==================== -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-medical-teal/10 text-medical-teal text-xs font-extrabold">تواصل معنا</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-medical-blue">اطلب تسعيرة أو تواصل مباشرة</h2>
+                <p class="text-slate-600">اتصل بنا أو راسلنا عبر واتساب على أي من الرقمين التاليين، أو اترك طلبك في النموذج.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Quote Form -->
+                <div class="lg:col-span-7 bg-medical-slate rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-soft">
+                    <form id="contact-form" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="client-name" class="block text-sm font-bold text-medical-blue mb-2">الاسم بالكامل *</label>
+                                <input type="text" id="client-name" required placeholder="د. محمد علي"
+                                       class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:border-medical-teal focus:ring-2 focus:ring-medical-teal/20 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="client-phone" class="block text-sm font-bold text-medical-blue mb-2">رقم الهاتف / واتساب *</label>
+                                <input type="tel" id="client-phone" required placeholder="010xxxxxxxx" dir="ltr"
+                                       class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:border-medical-teal focus:ring-2 focus:ring-medical-teal/20 outline-none text-sm text-right">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="device-select" class="block text-sm font-bold text-medical-blue mb-2">الجهاز المطلوب</label>
+                            <select id="device-select"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:border-medical-teal focus:ring-2 focus:ring-medical-teal/20 outline-none text-sm">
+                                <option>استفسار عام / تجهيز عيادة كاملة</option>
+                                <option>جهاز كرايو (Cryolipolysis)</option>
+                                <option>جهاز كافيتيشن (Cavitation)</option>
+                                <option>جهاز التراسونك باترون (Ultrasound)</option>
+                                <option>جهاز تنس (TENS)</option>
+                                <option>جهاز ساندوم ليزر (Laser Therapy)</option>
+                                <option>جهاز شوك ويف (Shockwave)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="client-notes" class="block text-sm font-bold text-medical-blue mb-2">تفاصيل إضافية</label>
+                            <textarea id="client-notes" rows="4" placeholder="هل تفضل جهاز جديد أم كسر زيرو؟"
+                                      class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white focus:border-medical-teal focus:ring-2 focus:ring-medical-teal/20 outline-none text-sm resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-medical-blue hover:bg-medical-dark text-white font-bold py-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>إرسال طلب التسعيرة</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Direct Phone Cards -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Number 1 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-100 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-slate-400">الرقم الأول (مبيعات وواتساب)</p>
+                                <p dir="ltr" class="text-2xl font-black text-medical-blue mt-0.5">01013481967</p>
+                            </div>
+                            <button onclick="copyPhone('01013481967')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                                <i class="fa-regular fa-copy ml-1"></i>نسخ
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <a href="https://wa.me/201013481967" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebd5a] text-white text-sm font-bold py-2.5 rounded-xl transition-colors">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>واتساب
+                            </a>
+                            <a href="tel:01013481967" class="flex items-center justify-center gap-2 bg-medical-light hover:bg-medical-blue text-medical-blue hover:text-white text-sm font-bold py-2.5 rounded-xl transition-colors">
+                                <i class="fa-solid fa-phone"></i>اتصال
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Number 2 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-card border border-slate-100 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-slate-400">الرقم الثاني (مبيعات وواتساب)</p>
+                                <p dir="ltr" class="text-2xl font-black text-medical-blue mt-0.5">01500199808</p>
+                            </div>
+                            <button onclick="copyPhone('01500199808')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors">
+                                <i class="fa-regular fa-copy ml-1"></i>نسخ
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <a href="https://wa.me/201500199808" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebd5a] text-white text-sm font-bold py-2.5 rounded-xl transition-colors">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>واتساب
+                            </a>
+                            <a href="tel:01500199808" class="flex items-center justify-center gap-2 bg-medical-light hover:bg-medical-blue text-medical-blue hover:text-white text-sm font-bold py-2.5 rounded-xl transition-colors">
+                                <i class="fa-solid fa-phone"></i>اتصال
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Doctors Group Mini Card -->
+                    <a id="contact-group-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="block bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-2xl p-5 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-[#25D366] text-white flex items-center justify-center text-2xl shrink-0">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-medical-blue">جروب واتساب الدكاترة</h4>
+                                <p class="text-xs text-slate-600">اضغط هنا للانضمام لمتابعة العروض اليومية</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-medical-dark text-slate-300 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
+            <div>
+                <h3 class="text-xl font-black text-white">شركة الندى ميديكال</h3>
+                <p class="text-xs text-slate-400 mt-1">أجهزة العلاج الطبيعي والتخسيس والتجميل في مصر</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-bold">
+                <a href="tel:01013481967" dir="ltr" class="hover:text-medical-teal transition-colors">01013481967</a>
+                <span class="opacity-40">|</span>
+                <a href="tel:01500199808" dir="ltr" class="hover:text-medical-teal transition-colors">01500199808</a>
+            </div>
+
+            <p class="text-xs text-slate-400">© <span id="year">2026</span> شركة الندى ميديكال. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP WIDGET (BOTTOM-LEFT) ==================== -->
+    <div class="fixed bottom-6 left-6 z-40">
+        <!-- Quick Popup Menu -->
+        <div id="wa-popup" class="hidden mb-3 w-72 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden animate-popup">
+            <div class="bg-[#075E54] text-white px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span class="font-bold text-sm">تواصل مع الندى ميديكال</span>
+                </div>
+                <button id="close-wa-popup" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-3 space-y-2">
+                <a href="https://wa.me/201013481967" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 transition-colors">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">واتساب مبيعات 1</p>
+                        <p dir="ltr" class="text-sm font-black text-medical-blue">01013481967</p>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-2xl text-[#25D366]"></i>
+                </a>
+                <a href="https://wa.me/201500199808" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-between p-3 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-100 transition-colors">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">واتساب مبيعات 2</p>
+                        <p dir="ltr" class="text-sm font-black text-medical-blue">01500199808</p>
+                    </div>
+                    <i class="fa-brands fa-whatsapp text-2xl text-[#25D366]"></i>
+                </a>
+                <a id="popup-group-link" href="#" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-center gap-2 p-3 rounded-xl bg-medical-blue hover:bg-medical-dark text-white text-xs font-extrabold transition-colors">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <span>انضم لجروب واتساب الدكاترة</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Floating Button -->
+        <button id="wa-toggle-btn" aria-label="قائمة الواتساب"
+                class="flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebd5a] text-white px-4 py-3.5 rounded-full shadow-2xl hover:scale-105 transition-all">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span class="hidden sm:inline-block text-sm font-extrabold">واتساب</span>
+        </button>
+    </div>
+
+    <!-- ==================== DEVICE DETAILS MODAL ==================== -->
+    <div id="device-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden animate-modal max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 bg-medical-slate border-b border-slate-100">
+                <span id="modal-category" class="text-xs font-extrabold text-medical-teal bg-medical-teal/10 px-3 py-1 rounded-full">التصنيف</span>
+                <button id="close-modal-btn" class="w-9 h-9 rounded-full bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5">
+                <div id="modal-svg-container" class="rounded-2xl overflow-hidden aspect-[16/9] bg-gradient-to-br from-medical-blue to-medical-teal relative flex items-center justify-center p-4">
+                    <span id="modal-badge" class="absolute top-3 right-3 text-xs font-extrabold px-3 py-1 rounded-full shadow z-10"></span>
+                </div>
+
+                <div>
+                    <h3 id="modal-title" class="text-2xl font-black text-medical-blue"></h3>
+                    <p id="modal-desc" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-extrabold text-medical-blue mb-2">المواصفات والمميزات:</h4>
+                    <ul id="modal-specs" class="space-y-2 text-sm text-slate-700"></ul>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a id="modal-wa-1" href="#" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold py-3 rounded-xl transition-colors text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span dir="ltr">01013481967</span>
+                </a>
+                <a id="modal-wa-2" href="#" target="_blank" rel="noopener noreferrer"
+                   class="flex items-center justify-center gap-2 bg-medical-blue hover:bg-medical-dark text-white font-bold py-3 rounded-xl transition-colors text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span dir="ltr">01500199808</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-medical-blue text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-medical-teal/40 flex items-center gap-3 max-w-xs">
+        <div class="w-8 h-8 rounded-lg bg-medical-teal flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-check text-white text-sm"></i>
+        </div>
+        <p id="toast-text" class="text-sm font-bold">تمت العملية بنجاح!</p>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ===== Dynamic WhatsApp URL Builders =====
+        const PRIMARY_PHONE = '01013481967';
+        const SECONDARY_PHONE = '01500199808';
+        const GROUP_CODE = 'BxWJKqnkK3KBjhGd0KQwmS?s=cl&p=a&iam=2';
+
+        function buildWaUrl(phone, text = '') {
+            const base = 'https://' + 'wa.me/2' + phone;
+            return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+        }
+
+        function buildGroupUrl() {
+            return 'https://' + 'chat.whatsapp.com/' + GROUP_CODE;
+        }
+
+        // Apply dynamic group invite link to all group buttons
+        const groupUrl = buildGroupUrl();
+        ['doctors-group-btn', 'contact-group-link', 'popup-group-link'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.href = groupUrl;
+        });
+
+        // Update all static wa.me links dynamically on load
+        document.querySelectorAll('a[href*="wa.me/"]').forEach(link => {
+            const href = link.getAttribute('href') || '';
+            if (href.includes(PRIMARY_PHONE)) {
+                link.href = buildWaUrl(PRIMARY_PHONE, 'مرحباً شركة الندى ميديكال، أرغب في الاستفسار عن أجهزة العلاج الطبيعي والتخسيس.');
+            } else if (href.includes(SECONDARY_PHONE)) {
+                link.href = buildWaUrl(SECONDARY_PHONE, 'مرحباً شركة الندى ميديكال، أرغب في الاستفسار عن أجهزة العلاج الطبيعي والتخسيس.');
+            }
+        });
+
+        // Custom crisp inline SVG illustrations for each medical device
+        const deviceSVGs = {
+            1: `<svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="115" y="25" width="90" height="145" rx="14" fill="#f8fafc"/>
+                    <rect x="128" y="40" width="64" height="38" rx="6" fill="#0f4c81"/>
+                    <circle cx="160" cy="59" r="10" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                    <path d="M160 47 v24 M148 59 h24 M152 51 l16 16 M168 51 l-16 16" stroke="#38bdf8" stroke-width="1.8"/>
+                    <path d="M115 90 C78 90, 75 140, 92 150" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="76" y="122" width="32" height="18" rx="6" fill="#0ea5e9"/>
+                    <path d="M205 90 C242 90, 245 140, 228 150" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="212" y="122" width="32" height="18" rx="6" fill="#0ea5e9"/>
+                    <rect x="105" y="170" width="110" height="10" rx="5" fill="#94a3b8"/>
+                </svg>`,
+            2: `<svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="105" y="45" width="110" height="95" rx="14" fill="#ffffff"/>
+                    <rect x="120" y="60" width="80" height="44" rx="6" fill="#00a896"/>
+                    <path d="M132 82 Q144 68 156 82 T180 82 T190 82" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                    <circle cx="136" cy="122" r="5" fill="#0f4c81"/>
+                    <circle cx="160" cy="122" r="5" fill="#00a896"/>
+                    <circle cx="184" cy="122" r="5" fill="#0f4c81"/>
+                    <path d="M105 92 H70 V142" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="70" cy="148" r="14" fill="#0f4c81"/>
+                    <circle cx="70" cy="148" r="6" fill="#5eead4"/>
+                    <path d="M215 92 H250 V142" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                    <rect x="240" y="135" width="20" height="28" rx="6" fill="#00a896"/>
+                </svg>`,
+            3: `<svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="85" y="55" width="150" height="90" rx="12" fill="#f8fafc"/>
+                    <rect x="100" y="70" width="82" height="58" rx="6" fill="#093459"/>
+                    <path d="M108 100 Q118 82 128 100 T148 100 T168 100" fill="none" stroke="#2dd4bf" stroke-width="2.5"/>
+                    <circle cx="206" cy="86" r="11" fill="#00a896"/>
+                    <circle cx="206" cy="116" r="7" fill="#0f4c81"/>
+                    <path d="M235 110 C268 110, 270 155, 248 158" fill="none" stroke="#334155" stroke-width="4"/>
+                    <rect x="235" y="142" width="16" height="32" rx="8" fill="#00a896"/>
+                    <rect x="105" y="145" width="110" height="8" rx="4" fill="#cbd5e1"/>
+                </svg>`,
+            4: `<svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="118" y="32" width="84" height="136" rx="16" fill="#ffffff"/>
+                    <rect x="130" y="48" width="60" height="40" rx="6" fill="#0f4c81"/>
+                    <polyline points="136,68 148,68 153,56 160,80 166,62 172,68 184,68" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="144" cy="114" r="9" fill="#00a896"/>
+                    <circle cx="176" cy="114" r="9" fill="#0f4c81"/>
+                    <rect x="142" y="138" width="36" height="8" rx="4" fill="#cbd5e1"/>
+                    <path d="M118 100 C85 100, 75 130, 75 148" fill="none" stroke="#ef4444" stroke-width="3"/>
+                    <rect x="61" y="144" width="28" height="20" rx="5" fill="#e2e8f0" stroke="#0f4c81" stroke-width="2"/>
+                    <path d="M202 100 C235 100, 245 130, 245 148" fill="none" stroke="#0ea5e9" stroke-width="3"/>
+                    <rect x="231" y="144" width="28" height="20" rx="5" fill="#e2e8f0" stroke="#00a896" stroke-width="2"/>
+                </svg>`,
+            5: `<svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="108" y="38" width="104" height="122" rx="14" fill="#f8fafc"/>
+                    <rect x="122" y="54" width="76" height="44" rx="6" fill="#0f4c81"/>
+                    <circle cx="160" cy="76" r="10" fill="#f59e0b"/>
+                    <circle cx="160" cy="76" r="15" fill="none" stroke="#fde68a" stroke-width="2" stroke-dasharray="4 3"/>
+                    <path d="M160 112 v26 M142 125 h36" stroke="#00a896" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M212 90 H248 V138" fill="none" stroke="#334155" stroke-width="4"/>
+                    <rect x="238" y="130" width="20" height="30" rx="6" fill="#f59e0b"/>
+                    <line x1="248" y1="160" x2="248" y2="184" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+                </svg>`,
+            6: `<svg viewBox="0 0 320 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="95" y="45" width="130" height="100" rx="14" fill="#ffffff"/>
+                    <rect x="110" y="60" width="70" height="48" rx="6" fill="#0f4c81"/>
+                    <circle cx="145" cy="84" r="7" fill="none" stroke="#2dd4bf" stroke-width="2.5"/>
+                    <circle cx="145" cy="84" r="14" fill="none" stroke="#2dd4bf" stroke-width="1.8" opacity="0.7"/>
+                    <circle cx="145" cy="84" r="20" fill="none" stroke="#2dd4bf" stroke-width="1.2" opacity="0.4"/>
+                    <circle cx="202" cy="74" r="8" fill="#00a896"/>
+                    <circle cx="202" cy="98" r="8" fill="#0f4c81"/>
+                    <path d="M225 100 C258 100, 260 138, 250 148" fill="none" stroke="#334155" stroke-width="4"/>
+                    <path d="M236 142 h30 l-8 14 h-14 z" fill="#00a896"/>
+                    <rect x="242" y="156" width="18" height="16" rx="4" fill="#0f4c81"/>
+                </svg>`
+        };
+
+        // Devices Data
+        const devices = [
+            {
+                id: 1,
+                name: "جهاز كرايو (Cryolipolysis)",
+                category: "slimming",
+                categoryLabel: "أجهزة التخسيس والتجميل",
+                badge: "كسر زيرو",
+                badgeClass: "bg-amber-100 text-amber-800",
+                shortDesc: "جهاز تجميد الدهون الموضعية بنتائج فعالة وآمنة لنحت البطن والأجناب والأرداف بدون جراحة.",
+                specs: [
+                    "مقابض تبريد متعددة المقاسات لمناطق الجسم المختلفة",
+                    "نظام تبريد مستقر مع حماية ذكية للبشرة",
+                    "شاشة لمس سهلة الاستخدام والتحكم",
+                    "مفحوص هندسياً مع ضمان شركة الندى ميديكال"
+                ]
+            },
+            {
+                id: 2,
+                name: "جهاز كافيتيشن (Cavitation)",
+                category: "slimming",
+                categoryLabel: "أجهزة التخسيس والتجميل",
+                badge: "جديد",
+                badgeClass: "bg-emerald-100 text-emerald-700",
+                shortDesc: "تفتيت الدهون العميقة بالموجات فوق الصوتية مع رؤوس RF لشد الجلد وتحفيز الكولاجين.",
+                specs: [
+                    "تقنية الموجات فوق الصوتية لتكسير الخلايا الدهنية",
+                    "رؤوس راديو فريكوينسي (RF) لشد الترهلات",
+                    "أداء مستقر للعمل المتواصل بالعيادة",
+                    "ضمان شامل مع تدريب على التشغيل"
+                ]
+            },
+            {
+                id: 3,
+                name: "جهاز التراسونك باترون (Ultrasound)",
+                category: "physio",
+                categoryLabel: "أجهزة العلاج الطبيعي",
+                badge: "جديد",
+                badgeClass: "bg-emerald-100 text-emerald-700",
+                shortDesc: "جهاز موجات فوق صوتية علاجية لتخفيف الالتهابات، تسكين الآلام المزمنة، وتسريع التئام الأنسجة.",
+                specs: [
+                    "ترددات مزدوجة 1 و 3 ميجاهرتز",
+                    "برامج علاجية جاهزة لسهولة الاستخدام",
+                    "رأس علاجية مقاومة للماء (Waterproof)",
+                    "مثالي لعيادات العلاج الطبيعي والتأهيل"
+                ]
+            },
+            {
+                id: 4,
+                name: "جهاز تنس (TENS)",
+                category: "physio",
+                categoryLabel: "أجهزة العلاج الطبيعي",
+                badge: "كسر زيرو",
+                badgeClass: "bg-amber-100 text-amber-800",
+                shortDesc: "جهاز تحفيز الأعصاب والعضلات كهربائياً لتسكين آلام الظهر والرقبة وتأهيل العضلات.",
+                specs: [
+                    "قنوات إخراج متعددة لعلاج أكثر من منطقة",
+                    "أنماط موجات متنوعة لتسكين الألم وتقوية العضلات",
+                    "حجم عملي مناسب للعيادة والزيارات المنزلية",
+                    "شامل جميع الكابلات والإلكترودات"
+                ]
+            },
+            {
+                id: 5,
+                name: "جهاز ساندوم ليزر (Laser Therapy)",
+                category: "laser",
+                categoryLabel: "الليزر",
+                badge: "جديد",
+                badgeClass: "bg-emerald-100 text-emerald-700",
+                shortDesc: "ليزر علاجي متطور لتخفيف آلام المفاصل والعمود الفقري وتسريع شفاء الإصابات الرياضية.",
+                specs: [
+                    "طاقة ليزر دقيقة وموجهة للأنسجة المصابة",
+                    "آمن تماماً مع نظارات حماية مرفقة",
+                    "يقلل التورم والالتهاب وينشط الدورة الدموية",
+                    "ضمان شامل مع دعم فني مستمر"
+                ]
+            },
+            {
+                id: 6,
+                name: "جهاز شوك ويف (Shockwave)",
+                category: "physio",
+                categoryLabel: "أجهزة العلاج الطبيعي",
+                badge: "كسر زيرو",
+                badgeClass: "bg-amber-100 text-amber-800",
+                shortDesc: "جهاز الموجات التصادمية لعلاج التهاب الأوتار، الشوكة العظمية، وتيبس العضلات المزمن.",
+                specs: [
+                    "رؤوس علاجية متعددة لمختلف الإصابات",
+                    "تحكم دقيق في شدة وتردد الضربات",
+                    "نتائج سريعة في جلسات التأهيل الرياضي",
+                    "حالة ممتازة جداً مع ضمان الفحص والتشغيل"
+                ]
+            }
+        ];
+
+        const productsGrid = document.getElementById('products-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderDevices(filter = 'all') {
+            productsGrid.innerHTML = '';
+            const list = filter === 'all' ? devices : devices.filter(d => d.category === filter);
+
+            list.forEach(device => {
+                const waLink = buildWaUrl(PRIMARY_PHONE, `مرحباً شركة الندى ميديكال، أرغب في الاستفسار عن سعر: ${device.name}`);
+                const card = document.createElement('div');
+                card.className = 'device-card bg-white rounded-3xl border border-slate-100 shadow-card overflow-hidden flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="relative aspect-[16/10] bg-gradient-to-br from-medical-blue to-medical-teal overflow-hidden flex items-center justify-center p-4">
+                            ${deviceSVGs[device.id]}
+                            <span class="absolute top-3 right-3 text-xs font-extrabold px-3 py-1 rounded-full ${device.badgeClass} shadow-sm">${device.badge}</span>
+                        </div>
+                        <div class="p-6 space-y-2.5">
+                            <span class="text-[11px] font-extrabold text-medical-teal">${device.categoryLabel}</span>
+                            <h3 class="text-lg font-black text-medical-blue">${device.name}</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">${device.shortDesc}</p>
+                            <ul class="pt-2 border-t border-slate-100 space-y-1">
+                                <li class="flex items-center gap-2 text-xs text-slate-600 font-semibold">
+                                    <i class="fa-solid fa-check text-medical-teal"></i>
+                                    <span>${device.specs[0]}</span>
+                                </li>
+                                <li class="flex items-center gap-2 text-xs text-slate-600 font-semibold">
+                                    <i class="fa-solid fa-check text-medical-teal"></i>
+                                    <span>${device.specs[1]}</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 grid grid-cols-2 gap-2.5">
+                        <button onclick="openModal(${device.id})"
+                                class="flex items-center justify-center gap-1.5 bg-medical-blue hover:bg-medical-dark text-white text-xs font-bold py-3 rounded-xl transition-colors">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>تفاصيل الجهاز</span>
+                        </button>
+                        <a href="${waLink}" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1ebd5a] text-white text-xs font-bold py-3 rounded-xl transition-colors">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>اطلب السعر</span>
+                        </a>
+                    </div>
+                `;
+                productsGrid.appendChild(card);
+            });
+        }
+
+        // Filter buttons logic
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-medical-blue', 'text-white', 'shadow-md');
+                    b.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                });
+                btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                btn.classList.add('bg-medical-blue', 'text-white', 'shadow-md');
+                renderDevices(btn.getAttribute('data-filter'));
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('device-modal');
+        window.openModal = function(id) {
+            const d = devices.find(item => item.id === id);
+            if (!d) return;
+            const inquiryText = `مرحباً شركة الندى ميديكال، أرغب في الاستفسار عن سعر وتفاصيل: ${d.name}`;
+            document.getElementById('modal-category').textContent = d.categoryLabel;
+            document.getElementById('modal-title').textContent = d.name;
+            document.getElementById('modal-desc').textContent = d.shortDesc;
+
+            const svgContainer = document.getElementById('modal-svg-container');
+            svgContainer.innerHTML = `${deviceSVGs[d.id]}<span id="modal-badge" class="absolute top-3 right-3 text-xs font-extrabold px-3 py-1 rounded-full shadow z-10 ${d.badgeClass}">${d.badge}</span>`;
+
+            document.getElementById('modal-specs').innerHTML = d.specs.map(s => `<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-medical-teal"></i><span>${s}</span></li>`).join('');
+            document.getElementById('modal-wa-1').href = buildWaUrl(PRIMARY_PHONE, inquiryText);
+            document.getElementById('modal-wa-2').href = buildWaUrl(SECONDARY_PHONE, inquiryText);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        document.getElementById('close-modal-btn').addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        });
+        modal.addEventListener('click', e => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Copy Phone to Clipboard (iframe-safe)
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = text;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        window.copyPhone = function(number) {
+            const temp = document.createElement('textarea');
+            temp.value = number;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(`تم نسخ الرقم: ${number}`);
+        };
+
+        // Floating WhatsApp Popup Toggle
+        const waPopup = document.getElementById('wa-popup');
+        document.getElementById('wa-toggle-btn').addEventListener('click', () => {
+            waPopup.classList.toggle('hidden');
+        });
+        document.getElementById('close-wa-popup').addEventListener('click', () => {
+            waPopup.classList.add('hidden');
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Quote Form Submit
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            showToast('تم إرسال طلبك بنجاح! سنتواصل معك قريباً.');
+        });
+
+        // Init
+        document.getElementById('year').textContent = new Date().getFullYear();
+        renderDevices('all');
+    </script>
+</body>
+</html>
+```
